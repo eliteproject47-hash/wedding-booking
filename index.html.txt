@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>حجز دار العرس</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>📅 حجز دار العرس</h2>
+
+  <label>اختر التاريخ:</label>
+  <input type="date" id="date">
+
+  <label>وقت البداية:</label>
+  <select id="start"></select>
+
+  <label>وقت النهاية:</label>
+  <select id="end"></select>
+
+  <button onclick="checkAvailability()">تحقق من التوفر</button>
+
+  <p id="result"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

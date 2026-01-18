@@ -1,0 +1,34 @@
+const API_URL = "https://script.google.com/macros/s/AKfycbyowl6OAfbYtzF2PrHAHViGQoYl8LNdMLtL69nKZfHm4lBsgnIb6CWCrD4oWy75BZ3R/exec";
+
+const hours = [
+  "09:00","10:00","11:00","12:00","13:00",
+  "14:00","15:00","16:00","17:00",
+  "18:00","19:00","20:00","21:00",
+  "22:00","23:00","00:00","01:00","02:00"
+];
+
+const start = document.getElementById("start");
+const end = document.getElementById("end");
+
+hours.forEach(h => {
+  start.innerHTML += `<option value="${h}">${h}</option>`;
+  end.innerHTML += `<option value="${h}">${h}</option>`;
+});
+
+function checkAvailability() {
+  const date = document.getElementById("date").value;
+  const s = start.value;
+  const e = end.value;
+
+  fetch(`${API_URL}?date=${date}&start=${s}&end=${e}`)
+    .then(r => r.json())
+    .then(res => {
+      if (res.available) {
+        document.getElementById("result").innerHTML =
+          `✅ الموعد متاح <br><a href="${res.formUrl}">تابع الحجز</a>`;
+      } else {
+        document.getElementById("result").innerText =
+          "❌ الموعد غير متاح";
+      }
+    });
+}
